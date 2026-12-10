@@ -45,7 +45,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Kiota.GenericAuthenticationProvider" Version="11.0.66" />
-        <PackageReference Include="Soenneker.Algolia.HttpClients" Version="11.0.214" />
+        <PackageReference Include="Soenneker.Algolia.HttpClients" Version="11.0.215" />
         <PackageReference Include="Soenneker.Algolia.OpenApiClient" Version="11.0.102" />
     </ItemGroup>
 </Project>
