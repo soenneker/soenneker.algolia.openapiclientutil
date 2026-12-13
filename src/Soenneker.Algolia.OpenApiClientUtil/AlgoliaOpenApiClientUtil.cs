@@ -22,14 +22,15 @@ public sealed class AlgoliaOpenApiClientUtil : IAlgoliaOpenApiClientUtil
 
     public AlgoliaOpenApiClientUtil(IAlgoliaOpenApiHttpClient httpClientUtil, IConfiguration configuration)
     {
-        _client = new AsyncSingleton<AlgoliaOpenApiClient>(async token =>
+        _client = new AsyncSingleton<AlgoliaOpenApiClient>((httpClientUtil, configuration), static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var (clientProvider, config) = ((IAlgoliaOpenApiHttpClient, IConfiguration))state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var apiKey = configuration.GetStringStrict("Algolia:ApiKey");
-            var applicationId = configuration.GetStringStrict("Algolia:ApplicationId");
-            string authHeaderName = configuration["Algolia:AuthHeaderName"] ?? "X-Algolia-API-Key";
-            string authHeaderValueTemplate = configuration["Algolia:AuthHeaderValueTemplate"] ?? "{token}";
+            var apiKey = config.GetStringStrict("Algolia:ApiKey");
+            var applicationId = config.GetStringStrict("Algolia:ApplicationId");
+            string authHeaderName = config["Algolia:AuthHeaderName"] ?? "X-Algolia-API-Key";
+            string authHeaderValueTemplate = config["Algolia:AuthHeaderValueTemplate"] ?? "{token}";
             string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var additionalHeaders = new Dictionary<string, string>
