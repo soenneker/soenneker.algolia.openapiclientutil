@@ -30,8 +30,8 @@ public sealed class AlgoliaOpenApiClientUtil : IAlgoliaOpenApiClientUtil
             var apiKey = config.GetStringStrict("Algolia:ApiKey");
             var applicationId = config.GetStringStrict("Algolia:ApplicationId");
             string authHeaderName = config["Algolia:AuthHeaderName"] ?? "X-Algolia-API-Key";
-            string authHeaderValueTemplate = config["Algolia:AuthHeaderValueTemplate"] ?? "{token}";
-            string authHeaderValue = authHeaderValueTemplate.Replace("{token}", apiKey, StringComparison.Ordinal);
+            string? template = config["Algolia:AuthHeaderValueTemplate"];
+            string authHeaderValue = template is null ? apiKey : template.Replace("{token}", apiKey, StringComparison.Ordinal);
 
             var additionalHeaders = new Dictionary<string, string>
             {
